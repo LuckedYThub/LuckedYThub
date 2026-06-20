@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L.U.C.K.E.D - Inteligência Artificial Autônoma</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="logo-icon">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#764ba2" stroke-width="3"/>
+                    <path d="M50 15 Q70 30 70 50 Q70 70 50 85 Q30 70 30 50 Q30 30 50 15" 
+                          fill="none" stroke="#667eea" stroke-width="2"/>
+                    <circle cx="35" cy="40" r="5" fill="#238636"/>
+                    <circle cx="65" cy="40" r="5" fill="#238636"/>
+                    <circle cx="50" cy="60" r="8" fill="#238636"/>
+                    <line x1="35" y1="45" x2="50" y2="55" stroke="#764ba2" stroke-width="2"/>
+                    <line x1="65" y1="45" x2="50" y2="55" stroke="#764ba2" stroke-width="2"/>
+                </svg>
+                <h1>L.U.C.K.E.D</h1>
+                <p class="tagline">Inteligência Artificial Autônoma</p>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-view="chat">
+                    <span class="icon">💬</span> Chat
+                </button>
+                <button class="nav-btn" data-view="memoria">
+                    <span class="icon">🧠</span> Memória
+                </button>
+                <button class="nav-btn" data-view="aprendizado">
+                    <span class="icon">📚</span> Aprendizado
+                </button>
+                <button class="nav-btn" data-view="estatisticas">
+                    <span class="icon">📊</span> Estatísticas
+                </button>
+            </nav>
+            
+            <div class="status-indicator">
+                <span class="status-dot online"></span>
+                <span id="status-text">Online</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat View -->
+            <section id="view-chat" class="view active">
+                <div class="chat-header">
+                    <h2>Conversar com L.U.C.K.E.D</h2>
+                    <div class="chat-options">
+                        <select id="estilo-resposta">
+                            <option value="neutro">Neutro</option>
+                            <option value="formal">Formal</option>
+                            <option value="informal">Informal</option>
+                            <option value="tecnico">Técnico</option>
+                            <option value="criativo">Criativo</option>
+                        </select>
+                        <select id="modo-raciocinio">
+                            <option value="cot">Chain-of-Thought</option>
+                            <option value="tot">Tree-of-Thought</option>
+                            <option value="reflexivo">Reflexivo</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot">
+                        <div class="message-content">
+                            Olá! Sou o L.U.C.K.E.D, uma inteligência artificial autônoma e proprietária. 
+                            Como posso ajudar você hoje?
+                        </div>
+                        <div class="message-meta">
+                            <span class="timestamp">Agora</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <textarea 
+                        id="mensagem-input" 
+                        placeholder="Digite sua mensagem..."
+                        rows="3"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button id="btn-enviar" class="btn-primary">
+                            <span>Enviar</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2"/>
+                            </svg>
+                        </button>
+                        <label class="btn-secondary" for="file-upload">
+                            📎 Arquivo
+                        </label>
+                        <input type="file" id="file-upload" style="display: none;">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Memoria View -->
+            <section id="view-memoria" class="view">
+                <h2>Memória do Sistema</h2>
+                <div class="memoria-stats" id="memoria-stats">
+                    <div class="stat-card">
+                        <h3>Memória de Trabalho</h3>
+                        <p class="stat-value" id="mem-trabalho">0</p>
+                        <p class="stat-label">itens armazenados</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Memória Episódica</h3>
+                        <p class="stat-value" id="mem-episodica">0</p>
+                        <p class="stat-label">eventos registrados</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Memória Semântica</h3>
+                        <p class="stat-value" id="mem-semantica">0</p>
+                        <p class="stat-label">conceitos aprendidos</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Memória Procedural</h3>
+                        <p class="stat-value" id="mem-procedural">0</p>
+                        <p class="stat-label">procedimentos</p>
+                    </div>
+                </div>
+                
+                <div class="memoria-actions">
+                    <button id="btn-consolidar" class="btn-secondary">
+                        Consolidar Memórias
+                    </button>
+                    <button id="btn-listar-conceitos" class="btn-secondary">
+                        Listar Conceitos
+                    </button>
+                </div>
+                
+                <div id="lista-conceitos" class="conceitos-lista"></div>
+            </section>
+
+            <!-- Aprendizado View -->
+            <section id="view-aprendizado" class="view">
+                <h2>Sistema de Aprendizado</h2>
+                
+                <div class="aprendizado-section">
+                    <h3>Aprender de URL</h3>
+                    <div class="url-form">
+                        <input type="url" id="aprendizado-url" placeholder="Cole a URL para extrair conhecimento">
+                        <button id="btn-aprender-url" class="btn-primary">Aprender</button>
+                    </div>
+                    <div id="aprendizado-status" class="status-message"></div>
+                </div>
+                
+                <div class="aprendizado-section">
+                    <h3>Aprendizado Contínuo</h3>
+                    <p>O sistema pode aprender automaticamente de fontes configuradas.</p>
+                    <button id="btn-iniciar-aprendizado" class="btn-primary">Iniciar</button>
+                    <button id="btn-parar-aprendizado" class="btn-danger">Parar</button>
+                    <div id="aprendizado-contINUO-status" class="status-message"></div>
+                </div>
+                
+                <div class="aprendizado-section">
+                    <h3>Estatísticas de Aprendizado</h3>
+                    <div id="aprendizado-stats">
+                        <p>Páginas visitadas: <span id="aprendizado-paginas">0</span></p>
+                        <p>Feedback registrados: <span id="aprendizado-feedback">0</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Estatísticas View -->
+            <section id="view-estatisticas" class="view">
+                <h2>Estatísticas do Sistema</h2>
+                
+                <div class="stats-grid" id="sistema-stats">
+                    <div class="stat-card large">
+                        <h3>Status Geral</h3>
+                        <div id="status-geral">Carregando...</div>
+                    </div>
+                    
+                    <div class="stat-card large">
+                        <h3>Meta-Cognição</h3>
+                        <div id="meta-cognicao-stats">
+                            <p>Tempo médio de raciocínio: <span id="tempo-raciocinio">-</span></p>
+                            <p>Taxa de sucesso: <span id="taxa-sucesso">-</span></p>
+                            <p>Processos totais: <span id="processos-total">-</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card full">
+                        <h3>Histórico de Raciocínio</h3>
+                        <div id="historico-raciocinio"></div>
+                    </div>
+                </div>
+                
+                <button id="btn-atualizar-stats" class="btn-primary">Atualizar Estatísticas</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
